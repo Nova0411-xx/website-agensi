@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101225">
+  <meta name="description" content="BrightPlay Game Studio — studio game kreatif. Pilih paket, hitung biaya, dan coba game uji refleks kami.">
+  <title>BrightPlay — Game Studio Kreatif</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101225;
+      --bg-soft: #171a32;
+      --card: rgba(28, 31, 57, .82);
+      --card-solid: #1c1f39;
+      --text: #f6f5ff;
+      --muted: #a8acc8;
+      --line: rgba(255,255,255,.11);
+      --purple: #9b7bff;
+      --pink: #ff72b6;
+      --cyan: #69e4e8;
+      --green: #68e0ae;
+      --shadow: 0 24px 70px rgba(0,0,0,.28);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+    body.light-theme {
+      color-scheme: light;
+      --bg: #f6f5ff;
+      --bg-soft: #efedff;
+      --card: rgba(255,255,255,.86);
+      --card-solid: #fff;
+      --text: #22213c;
+      --muted: #686984;
+      --line: rgba(40,35,90,.13);
+      --shadow: 0 24px 70px rgba(40,35,90,.12);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; width: 34rem; aspect-ratio: 1; border-radius: 50%; filter: blur(110px); opacity: .16; }
+    .orb.one { background: var(--purple); top: -16rem; left: -12rem; }
+    .orb.two { background: var(--pink); top: 38rem; right: -21rem; }
+    .orb.three { background: var(--cyan); top: 100rem; left: -24rem; opacity: .09; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 850; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; color: #17152b; background: linear-gradient(135deg, var(--cyan), var(--purple) 58%, var(--pink)); box-shadow: 0 8px 25px rgba(155,123,255,.25); }
+    .brand span:last-child { color: var(--purple); }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--text); }
+    .theme-button, .menu-button { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); cursor: pointer; transition: .2s; }
+    .theme-button:hover, .menu-button:hover { transform: translateY(-2px); border-color: var(--purple); }
+    .menu-button { display: none; }
+    .hero { min-height: 670px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 55px; padding-block: 78px 105px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin-block: 20px 18px; font-size: clamp(3.2rem, 7vw, 5.8rem); line-height: .99; letter-spacing: -.07em; }
+    .gradient-text { color: transparent; background: linear-gradient(95deg, var(--cyan), #a791ff 56%, var(--pink)); background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 560px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 1px solid transparent; border-radius: 14px; font-weight: 750; cursor: pointer; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { background: linear-gradient(110deg, #9272ff, #ce67eb); color: white; box-shadow: 0 13px 30px rgba(155,123,255,.25); }
+    .button-primary:hover { box-shadow: 0 16px 38px rgba(155,123,255,.38); }
+    .button-quiet { border-color: var(--line); background: var(--card); }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 32px; color: var(--muted); font-size: .88rem; }
+    .avatar-stack { display: flex; padding-left: 4px; }
+    .avatar-stack span { width: 27px; height: 27px; display: grid; place-items: center; margin-left: -5px; border: 2px solid var(--bg); border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--pink)); font-size: .68rem; }
+    .hero-art { position: relative; min-height: 440px; display: grid; place-items: center; }
+    .game-window { position: relative; width: min(100%, 450px); padding: 17px; border: 1px solid rgba(255,255,255,.16); border-radius: 29px; background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035)); box-shadow: var(--shadow); transform: rotate(2.2deg); }
+    .window-top { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 15px; color: var(--muted); font-size: .77rem; }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+    .window-dots i:nth-child(2) { background: #ffcb6b; }.window-dots i:nth-child(3) { background: var(--green); }
+    .game-screen { min-height: 300px; position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 19px; background: radial-gradient(circle at 50% 20%, #453e8b, #16182f 64%); }
+    .game-screen::before, .game-screen::after { content: ""; position: absolute; width: 180px; height: 180px; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; }
+    .game-screen::after { width: 260px; height: 260px; }
+    .pixel-creature { position: relative; z-index: 1; font-size: 8rem; filter: drop-shadow(0 16px 22px rgba(0,0,0,.35)); animation: bob 3s ease-in-out infinite; }
+    .game-chip { position: absolute; z-index: 2; padding: 9px 13px; border: 1px solid rgba(255,255,255,.15); border-radius: 13px; background: rgba(18,20,43,.74); backdrop-filter: blur(10px); font-size: .8rem; }
+    .game-chip.top { top: 18px; left: 18px; color: var(--cyan); }.game-chip.bottom { right: 17px; bottom: 18px; color: #ffc2df; }
+    .float-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); box-shadow: var(--shadow); backdrop-filter: blur(14px); font-size: .82rem; animation: bob 4s ease-in-out infinite; }
+    .float-card strong { display: block; }.float-card small { color: var(--muted); }.float-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: rgba(105,228,232,.13); }
+    .float-card.left { bottom: 40px; left: -38px; }.float-card.right { top: 55px; right: -22px; animation-delay: -1.5s; }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+    .trust-strip { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 23px 27px; border-block: 1px solid var(--line); color: var(--muted); }
+    .trust-strip strong { color: var(--text); }.trust-tags { display: flex; flex-wrap: wrap; gap: 10px; }.trust-tags span { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: .78rem; }
+    .section { padding-block: 105px; }
+    .section-heading { max-width: 660px; margin: 0 auto 48px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; }.section-heading h2 { margin: 13px 0 12px; font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.08; letter-spacing: -.055em; }.section-heading p { color: var(--muted); }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .feature-card { min-height: 225px; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); transition: transform .25s, border-color .25s; }
+    .feature-card:hover { transform: translateY(-6px); border-color: rgba(155,123,255,.65); }
+    .feature-icon { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 22px; border-radius: 15px; background: rgba(155,123,255,.14); font-size: 1.3rem; }.feature-card:nth-child(2) .feature-icon { background: rgba(105,228,232,.13); }.feature-card:nth-child(3) .feature-icon { background: rgba(255,114,182,.13); }
+    .feature-card h3 { margin-bottom: 8px; font-size: 1.12rem; }.feature-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .pricing-section { background: linear-gradient(180deg, transparent, rgba(155,123,255,.055), transparent); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; align-items: stretch; }
+    .package-card { position: relative; display: flex; flex-direction: column; min-height: 315px; padding: 23px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); text-align: left; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
+    .package-card:hover { transform: translateY(-5px); border-color: rgba(155,123,255,.6); }.package-card.selected { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(155,123,255,.22), var(--shadow); }
+    .package-card.popular::before { content: "PALING DIPILIH"; position: absolute; top: -12px; right: 15px; padding: 4px 9px; border-radius: 999px; background: linear-gradient(110deg, var(--purple), var(--pink)); color: white; font-size: .61rem; font-weight: 850; letter-spacing: .06em; }
+    .package-card h3 { margin: 7px 0 4px; font-size: 1.2rem; }.package-card .package-caption { color: var(--muted); font-size: .8rem; }.package-price { margin: 17px 0; font-size: 1.62rem; font-weight: 850; letter-spacing: -.04em; }.package-price small { color: var(--muted); font-size: .74rem; font-weight: 500; letter-spacing: 0; }
+    .package-list { display: grid; gap: 9px; margin-top: auto; padding: 0; list-style: none; color: var(--muted); font-size: .79rem; }.package-list li::before { content: "✓"; margin-right: 8px; color: var(--green); font-weight: 900; }
+    .calculator { display: grid; grid-template-columns: 1fr .82fr; gap: 25px; margin-top: 28px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+    .calculator h3 { margin-bottom: 6px; font-size: 1.25rem; }.calculator-intro { margin-bottom: 22px; color: var(--muted); font-size: .87rem; }
+    .addons { display: grid; gap: 11px; }.addon { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; transition: border-color .2s, background .2s; }.addon:has(input:checked) { border-color: var(--purple); background: rgba(155,123,255,.08); }.addon input { width: 17px; height: 17px; accent-color: var(--purple); }.addon span { flex: 1; font-size: .88rem; }.addon small { color: var(--muted); }
+    .total-box { display: flex; flex-direction: column; justify-content: center; padding: 24px; border: 1px solid rgba(155,123,255,.26); border-radius: 19px; background: linear-gradient(145deg, rgba(155,123,255,.13), rgba(255,114,182,.06)); }
+    .total-label { color: var(--muted); font-size: .84rem; }.total-price { margin: 5px 0 16px; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 900; letter-spacing: -.06em; }.promo-row { display: flex; gap: 8px; }.promo-row input { min-width: 0; width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px; outline: none; background: var(--bg); color: var(--text); }.promo-row input:focus { border-color: var(--purple); }.promo-row button { padding-inline: 13px; border: 0; border-radius: 11px; background: var(--card-solid); cursor: pointer; font-size: .82rem; font-weight: 750; }.promo-message { min-height: 23px; margin: 7px 0 11px; color: var(--muted); font-size: .75rem; }.promo-message.success { color: var(--green); }.promo-message.error { color: #ff8794; }.summary-button { width: 100%; border: 0; }
+    .play-area { padding: 34px; border: 1px solid var(--line); border-radius: 28px; background: radial-gradient(ellipse at 80% 0, rgba(155,123,255,.14), transparent 55%), var(--card); text-align: center; }
+    .game-embed-card { padding: 25px; border: 1px solid var(--line); border-radius: 26px; background: var(--card); box-shadow: var(--shadow); }
+    .game-url-form { margin-bottom: 19px; }
+    .game-url-form > label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 750; }
+    .game-url-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 9px; }
+    .game-url-row input { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 13px; outline: none; background: var(--bg); color: var(--text); }
+    .game-url-row input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(155,123,255,.12); }
+    .game-url-row .button { min-height: 45px; padding-inline: 14px; font-size: .84rem; }
+    .game-url-help, .game-footnote { margin: 9px 0 0; color: var(--muted); font-size: .78rem; }
+    .game-url-help.error { color: #ff8794; }
+    .game-embed-stage { position: relative; width: 100%; min-height: 260px; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #0c0d1a; }
+    .game-embed-stage iframe { display: block; width: 100%; height: 100%; min-height: 260px; border: 0; background: #0c0d1a; }
+    .game-embed-stage iframe[hidden] { display: none; }
+    .game-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 7px; padding: 25px; color: white; text-align: center; background: radial-gradient(circle at 50% 20%, rgba(155,123,255,.2), transparent 55%), #111328; }
+    .game-placeholder[hidden] { display: none; }
+    .placeholder-icon { display: grid; width: 64px; height: 64px; place-items: center; margin-bottom: 5px; border: 1px solid rgba(255,255,255,.16); border-radius: 20px; background: rgba(255,255,255,.07); font-size: 1.8rem; }
+    .game-placeholder strong { font-size: 1.1rem; }
+    .game-placeholder span { max-width: 420px; color: #b7bad0; font-size: .85rem; }
+    .game-footnote { margin-top: 12px; }
+    .reaction-board { position: relative; display: grid; min-height: 230px; place-items: center; margin: 23px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-soft); transition: background .2s; }
+    .reaction-board.waiting { background: #8b354c; }.reaction-board.ready { background: #18835c; }.reaction-board.too-soon { background: #a35a25; }
+    .reaction-message { max-width: 440px; padding: 25px; }.reaction-message strong { display: block; margin-bottom: 6px; font-size: 1.5rem; }.reaction-message span { color: var(--muted); font-size: .91rem; }.reaction-board.waiting .reaction-message span, .reaction-board.ready .reaction-message span, .reaction-board.too-soon .reaction-message span { color: rgba(255,255,255,.82); }
+    .reaction-stats { display: flex; justify-content: center; gap: 35px; color: var(--muted); font-size: .82rem; }.reaction-stats strong { display: block; color: var(--text); font-size: 1.2rem; }.reaction-controls { margin-top: 20px; }
+    .footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }.footer-inner { display: flex; justify-content: space-between; gap: 15px; }
+    .toast { position: fixed; z-index: 50; right: 22px; bottom: 22px; max-width: min(390px, calc(100% - 44px)); padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card-solid); box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s; }.toast.show { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }.reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr .85fr; gap: 20px; }.pricing-grid { grid-template-columns: repeat(2, 1fr); }.float-card.left { left: -5px; }.float-card.right { right: -4px; }.features-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .container { width: min(100% - 30px, 540px); }.nav { height: 68px; }.menu-button { display: grid; margin-left: auto; }.theme-button { flex: 0 0 42px; }.nav-links { position: absolute; top: 67px; left: 15px; right: 15px; display: none; align-items: stretch; gap: 0; padding: 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--card-solid); box-shadow: var(--shadow); }.nav-links.open { display: grid; }.nav-links a { padding: 12px; border-radius: 10px; }.nav-links a:hover { background: var(--bg-soft); }.hero { min-height: auto; grid-template-columns: 1fr; padding-block: 72px 45px; }.hero-art { min-height: 375px; margin: 10px 7px 0; }.game-screen { min-height: 270px; }.pixel-creature { font-size: 6rem; }.trust-strip { align-items: flex-start; flex-direction: column; }.section { padding-block: 75px; }.calculator { grid-template-columns: 1fr; padding: 20px; }.play-area { padding: 22px 15px; }.reaction-board { min-height: 200px; }.footer-inner { flex-direction: column; }.game-embed-card { padding: 17px; }.game-url-row { grid-template-columns: 1fr 1fr; }.game-url-row input { grid-column: 1 / -1; }.game-embed-stage { min-height: 350px; aspect-ratio: auto; }.game-embed-stage iframe { min-height: 350px; } }
+    @media (max-width: 430px) { .features-grid, .pricing-grid { grid-template-columns: 1fr; }.package-card { min-height: 280px; }.hero-actions .button { flex: 1; }.float-card { padding: 10px 12px; }.float-card.left { bottom: 16px; }.float-card.right { top: 31px; }.section-heading { margin-bottom: 34px; }.game-url-row { grid-template-columns: 1fr; }.game-url-row input { grid-column: auto; }.game-url-row .button { width: 100%; }.game-embed-stage { min-height: 330px; }.game-embed-stage iframe { min-height: 330px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="BrightPlay beranda"><span class="brand-mark">✦</span><span>bright<span>play</span></span></a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks"><a href="#layanan">Layanan</a><a href="#game-kamu">Game kamu</a><a href="#paket">Paket</a><a href="#mini-game">Mini Game</a></div>
+      <button class="theme-button" id="themeButton" type="button" aria-label="Ganti tema" title="Ganti tema">☀️</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="beranda">
+      <div class="hero-copy-wrap">
+        <span class="eyebrow">Studio game indie · Indonesia</span>
+        <h1>Ide seru jadi <span class="gradient-text">game nyata.</span></h1>
+        <p class="hero-copy">Kami merancang pengalaman bermain yang ringan, kreatif, dan penuh karakter. Punya ide game? Yuk, mulai dari paket yang pas.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#paket">Lihat paket <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#mini-game"><span aria-hidden="true">▶</span> Coba mini game</a></div>
+        <div class="hero-note"><div class="avatar-stack" aria-hidden="true"><span>🎨</span><span>🕹️</span><span>✨</span></div><span>Dibuat dengan rasa ingin tahu dan banyak kopi.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi game lucu">
+        <div class="game-window"><div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>brightplay_world.exe</span><span>•••</span></div><div class="game-screen"><span class="game-chip top">LEVEL 01 · DREAMLAND</span><div class="pixel-creature" aria-hidden="true">👾</div><span class="game-chip bottom">✦ Misi baru tersedia!</span></div></div>
+        <div class="float-card left"><span class="float-icon">🎮</span><span><strong>Playful by design</strong><small>Setiap detail punya cerita</small></span></div>
+        <div class="float-card right"><span class="float-icon">⚡</span><span><strong>Build & play</strong><small>Mulai dari ide sederhana</small></span></div>
+      </div>
+    </section>
+
+    <div class="trust-strip container"><span><strong>Yang kami kerjakan</strong> · ide sampai prototipe</span><div class="trust-tags"><span>Game 2D</span><span>Prototipe</span><span>Level design</span><span>Game jam</span></div></div>
+
+    <section class="section container" id="layanan">
+      <div class="section-heading reveal"><span class="eyebrow">Dari ide ke layar</span><h2>Hal kecil yang bikin game terasa <span class="gradient-text">hidup.</span></h2><p>Proses yang kolaboratif, ruang untuk bereksperimen, dan hasil yang bisa langsung dicoba.</p></div>
+      <div class="features-grid">
+        <article class="feature-card reveal"><div class="feature-icon">🧩</div><h3>Game yang punya karakter</h3><p>Konsep dan visual sederhana yang terasa konsisten, mudah diingat, dan menyenangkan dimainkan.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">🚀</div><h3>Prototipe lebih cepat</h3><p>Uji ide inti lebih awal agar kita tahu bagian mana yang seru sebelum game dibangun lebih jauh.</p></article>
+        <article class="feature-card reveal"><div class="feature-icon">🤝</div><h3>Dibangun bareng kamu</h3><p>Ikut menentukan fitur, gaya, dan prioritas. Kamu selalu tahu progres dan langkah berikutnya.</p></article>
+      </div>
+    </section>
+
+    <section class="section game-section container" id="game-kamu">
+      <div class="section-heading reveal"><span class="eyebrow">Game dari BrightPlay</span><h2>Tempat game-mu <span class="gradient-text">dimainkan.</span></h2><p>Tempel tautan embed game-mu untuk menampilkannya di sini. Area ini otomatis menyesuaikan ukuran layar, termasuk ponsel.</p></div>
+      <div class="game-embed-card reveal">
+        <form class="game-url-form" id="gameUrlForm">
+          <label for="gameUrl">Tautan embed game</label>
+          <div class="game-url-row"><input id="gameUrl" type="url" inputmode="url" placeholder="https://scratch.mit.edu/projects/123456/embed" autocomplete="url"><button class="button button-primary" type="submit">Tampilkan game <span aria-hidden="true">↗</span></button><button class="button button-quiet" id="clearGame" type="button" title="Kosongkan area game">Kosongkan</button></div>
+          <p class="game-url-help" id="gameUrlHelp">Contoh Scratch: buka proyekmu, pilih Bagikan, lalu gunakan tautan embed. Tautan game tersimpan di browser ini.</p>
+        </form>
+        <div class="game-embed-stage" id="gameEmbedStage">
+          <div class="game-placeholder" id="gamePlaceholder"><div class="placeholder-icon">🕹️</div><strong>Game kamu akan tampil di sini</strong><span>Masukkan tautan embed di atas untuk mulai bermain.</span></div>
+          <iframe id="gameFrame" title="Game BrightPlay" loading="lazy" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen hidden></iframe>
+        </div>
+        <p class="game-footnote"><span aria-hidden="true">ⓘ</span> Pastikan platform game mengizinkan konten ditampilkan dalam iframe. Tautan harus menggunakan HTTPS.</p>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="paket">
+      <div class="container">
+        <div class="section-heading reveal"><span class="eyebrow">Kalkulator paket</span><h2>Pilih paket, <span class="gradient-text">atur sendiri.</span></h2><p>Pilih paket untuk melihat estimasi. Tambahkan fitur opsional dan gunakan kode promo PLAY10.</p></div>
+        <div class="pricing-grid" role="radiogroup" aria-label="Pilih paket game">
+          <article class="package-card" tabindex="0" role="radio" data-package="Basic" data-price="100000" aria-checked="false"><span class="package-caption">Untuk mulai eksplorasi</span><h3>Basic</h3><div class="package-price">Rp100.000</div><ul class="package-list"><li>1 konsep game sederhana</li><li>1 level permainan</li><li>Revisi 1 kali</li></ul></article>
+          <article class="package-card popular selected" tabindex="0" role="radio" data-package="Standard" data-price="250000" aria-checked="true"><span class="package-caption">Untuk ide yang berkembang</span><h3>Standard</h3><div class="package-price">Rp250.000</div><ul class="package-list"><li>Game 2D sederhana</li><li>Hingga 3 level</li><li>Revisi 2 kali</li></ul></article>
+          <article class="package-card" tabindex="0" role="radio" data-package="Premium" data-price="500000" aria-checked="false"><span class="package-caption">Untuk pengalaman lengkap</span><h3>Premium</h3><div class="package-price">Rp500.000</div><ul class="package-list"><li>Game 2D dengan fitur khusus</li><li>Hingga 5 level</li><li>Revisi 3 kali</li></ul></article>
+          <article class="package-card" tabindex="0" role="radio" data-package="VIP" data-price="750000" aria-checked="false"><span class="package-caption">Untuk proyek spesial</span><h3>VIP</h3><div class="package-price">Rp750.000</div><ul class="package-list"><li>Konsep dan mekanik khusus</li><li>Level sesuai kebutuhan</li><li>Prioritas pengerjaan</li></ul></article>
+        </div>
+
+        <div class="calculator reveal" aria-live="polite">
+          <div><h3>Tambahkan sentuhan ekstra</h3><p class="calculator-intro">Pilih tambahan yang kamu butuhkan. Estimasi akan diperbarui otomatis.</p>
+            <div class="addons">
+              <label class="addon"><input type="checkbox" class="addon-check" value="75000" data-name="Musik dan efek suara"><span>Musik dan efek suara</span><small>+ Rp75.000</small></label>
+              <label class="addon"><input type="checkbox" class="addon-check" value="100000" data-name="File project / source"><span>File project / source</span><small>+ Rp100.000</small></label>
+              <label class="addon"><input type="checkbox" class="addon-check" value="50000" data-name="Karakter tambahan"><span>Karakter tambahan</span><small>+ Rp50.000</small></label>
+            </div>
+          </div>
+          <div class="total-box"><span class="total-label">Estimasi total <span id="selectedPackage">· Standard</span></span><output class="total-price" id="totalPrice">Rp250.000</output>
+            <div class="promo-row"><input id="promoCode" type="text" placeholder="Kode promo" aria-label="Kode promo"><button id="applyPromo" type="button">Pakai kode</button></div>
+            <p class="promo-message" id="promoMessage" aria-live="polite">Punya kode? Masukkan PLAY10 untuk diskon 10%.</p>
+            <button class="button button-primary summary-button" id="summaryButton" type="button">Salin ringkasan <span aria-hidden="true">⧉</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="mini-game">
+      <div class="section-heading reveal"><span class="eyebrow">Istirahat sebentar</span><h2>Seberapa cepat <span class="gradient-text">refleksmu?</span></h2><p>Tekan mulai, tunggu sampai area berubah hijau, lalu klik secepat mungkin. Jangan klik terlalu awal!</p></div>
+      <div class="play-area reveal">
+        <div class="reaction-board" id="reactionBoard" role="button" tabindex="0" aria-label="Area permainan uji refleks"><div class="reaction-message"><strong id="reactionTitle">Siap menguji refleks?</strong><span id="reactionHint">Tekan tombol mulai untuk bermain.</span></div></div>
+        <div class="reaction-stats"><div>Waktu terakhir<strong id="lastTime">—</strong></div><div>Rekor terbaik<strong id="bestTime">—</strong></div></div>
+        <div class="reaction-controls"><button class="button button-primary" id="startGame" type="button">Mulai bermain <span aria-hidden="true">→</span></button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#beranda"><span class="brand-mark">✦</span><span>bright<span>play</span></span></a><span>© 2026 BrightPlay Game Studio · Dibuat untuk ide-ide yang seru.</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const money = amount => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
+      const packageCards = [...document.querySelectorAll('.package-card')];
+      const addonChecks = [...document.querySelectorAll('.addon-check')];
+      const totalPrice = document.getElementById('totalPrice');
+      const selectedPackage = document.getElementById('selectedPackage');
+      const promoCode = document.getElementById('promoCode');
+      const promoMessage = document.getElementById('promoMessage');
+      const toast = document.getElementById('toast');
+      let selected = packageCards.find(card => card.classList.contains('selected')) || packageCards[0];
+      let discountActive = false;
+      let toastTimer;
+
+      function notify(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      function calculateTotal() {
+        const base = Number(selected.dataset.price);
+        const extras = addonChecks.reduce((sum, checkbox) => sum + (checkbox.checked ? Number(checkbox.value) : 0), 0);
+        const subtotal = base + extras;
+        totalPrice.textContent = money(discountActive ? Math.round(subtotal * 0.9) : subtotal);
+        selectedPackage.textContent = `· ${selected.dataset.package}`;
+      }
+
+      packageCards.forEach(card => {
+        const selectPackage = () => {
+        selected = card;
+        packageCards.forEach(item => {
+          const active = item === selected;
+          item.classList.toggle('selected', active);
+          item.setAttribute('aria-checked', String(active));
+        });
+        calculateTotal();
+        };
+        card.addEventListener('click', selectPackage);
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectPackage(); }
+          if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key)) {
+            event.preventDefault();
+            const direction = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1;
+            const nextIndex = (packageCards.indexOf(card) + direction + packageCards.length) % packageCards.length;
+            packageCards[nextIndex].focus();
+            packageCards[nextIndex].click();
+          }
+        });
+      });
+      addonChecks.forEach(input => input.addEventListener('change', calculateTotal));
+
+      document.getElementById('applyPromo').addEventListener('click', () => {
+        const value = promoCode.value.trim().toUpperCase();
+        promoMessage.className = 'promo-message';
+        if (value === 'PLAY10') {
+          discountActive = true;
+          promoMessage.textContent = 'Mantap! Diskon 10% berhasil diterapkan.';
+          promoMessage.classList.add('success');
+        } else {
+          discountActive = false;
+          promoMessage.textContent = value ? 'Kode belum cocok. Coba PLAY10.' : 'Masukkan kode promo terlebih dahulu.';
+          promoMessage.classList.add('error');
+        }
+        calculateTotal();
+      });
+      promoCode.addEventListener('keydown', event => { if (event.key === 'Enter') document.getElementById('applyPromo').click(); });
+
+      document.getElementById('summaryButton').addEventListener('click', async () => {
+        const extras = addonChecks.filter(input => input.checked).map(input => input.dataset.name);
+        const summary = `BrightPlay — Estimasi paket ${selected.dataset.package}\nTambahan: ${extras.length ? extras.join(', ') : 'Tidak ada'}\nTotal: ${totalPrice.textContent}${discountActive ? ' (diskon PLAY10)' : ''}`;
+        try {
+          await navigator.clipboard.writeText(summary);
+          notify('Ringkasan paket berhasil disalin. Siap dibagikan!');
+        } catch {
+          const helper = document.createElement('textarea');
+          helper.value = summary; helper.style.position = 'fixed'; helper.style.opacity = '0'; document.body.appendChild(helper); helper.select();
+          document.execCommand('copy'); helper.remove();
+          notify('Ringkasan paket berhasil disalin.');
+        }
+      });
+
+      // Theme preference is remembered on this device.
+      const themeButton = document.getElementById('themeButton');
+      const savedTheme = localStorage.getItem('brightplay-theme');
+      if (savedTheme === 'light') document.body.classList.add('light-theme');
+      function syncThemeButton() { themeButton.textContent = document.body.classList.contains('light-theme') ? '🌙' : '☀️'; }
+      syncThemeButton();
+      themeButton.addEventListener('click', () => {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('brightplay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+        syncThemeButton();
+      });
+
+      // Compact navigation on phones.
+      const menuButton = document.getElementById('menuButton');
+      const navLinks = document.getElementById('navLinks');
+      menuButton.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.textContent = isOpen ? '✕' : '☰';
+      });
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false'); menuButton.textContent = '☰';
+      }));
+
+      // Responsive game embed space; the last valid HTTPS URL is kept on this device.
+      const gameUrlForm = document.getElementById('gameUrlForm');
+      const gameUrlInput = document.getElementById('gameUrl');
+      const gameFrame = document.getElementById('gameFrame');
+      const gamePlaceholder = document.getElementById('gamePlaceholder');
+      const gameUrlHelp = document.getElementById('gameUrlHelp');
+      const savedGameUrl = localStorage.getItem('brightplay-game-url');
+      function showGame(url) {
+        gameFrame.src = url;
+        gameFrame.hidden = false;
+        gamePlaceholder.hidden = true;
+        gameUrlInput.value = url;
+        gameUrlHelp.classList.remove('error');
+        gameUrlHelp.textContent = 'Game siap dimainkan. Tautan ini tersimpan di browser ini.';
+      }
+      if (savedGameUrl) showGame(savedGameUrl);
+      gameUrlForm.addEventListener('submit', event => {
+        event.preventDefault();
+        let parsedUrl;
+        try { parsedUrl = new URL(gameUrlInput.value.trim()); }
+        catch { parsedUrl = null; }
+        if (!parsedUrl || parsedUrl.protocol !== 'https:') {
+          gameUrlHelp.classList.add('error');
+          gameUrlHelp.textContent = 'Masukkan tautan embed yang valid dan diawali https://.';
+          gameUrlInput.focus();
+          return;
+        }
+        localStorage.setItem('brightplay-game-url', parsedUrl.href);
+        showGame(parsedUrl.href);
+        notify('Tautan game tersimpan. Area permainan sudah diperbarui.');
+      });
+      document.getElementById('clearGame').addEventListener('click', () => {
+        localStorage.removeItem('brightplay-game-url');
+        gameFrame.removeAttribute('src');
+        gameFrame.hidden = true;
+        gamePlaceholder.hidden = false;
+        gameUrlInput.value = '';
+        gameUrlHelp.classList.remove('error');
+        gameUrlHelp.textContent = 'Contoh Scratch: buka proyekmu, pilih Bagikan, lalu gunakan tautan embed. Tautan game tersimpan di browser ini.';
+        notify('Area game sudah dikosongkan.');
+      });
+
+      // Reaction-time mini game.
+      const board = document.getElementById('reactionBoard');
+      const title = document.getElementById('reactionTitle');
+      const hint = document.getElementById('reactionHint');
+      const startButton = document.getElementById('startGame');
+      const lastTime = document.getElementById('lastTime');
+      const bestTime = document.getElementById('bestTime');
+      let gameState = 'idle';
+      let startedAt = 0;
+      let timeoutId;
+      let best = Number(localStorage.getItem('brightplay-best-reaction')) || 0;
+      bestTime.textContent = best ? `${best} ms` : '—';
+
+      function resetBoard() { board.classList.remove('waiting', 'ready', 'too-soon'); }
+      function startReactionGame() {
+        clearTimeout(timeoutId); resetBoard(); lastTime.textContent = '—';
+        gameState = 'waiting'; board.classList.add('waiting');
+        title.textContent = 'Tunggu warna hijau…'; hint.textContent = 'Fokus. Jangan klik dulu!';
+        startButton.textContent = 'Menunggu…'; startButton.disabled = true;
+        timeoutId = setTimeout(() => {
+          if (gameState !== 'waiting') return;
+          gameState = 'ready'; startedAt = performance.now();
+          board.classList.remove('waiting'); board.classList.add('ready');
+          title.textContent = 'SEKARANG!'; hint.textContent = 'Klik area ini secepat mungkin!';
+        }, 1400 + Math.random() * 2300);
+      }
+      function react() {
+        if (gameState === 'waiting') {
+          clearTimeout(timeoutId); gameState = 'idle'; resetBoard(); board.classList.add('too-soon');
+          title.textContent = 'Terlalu cepat!'; hint.textContent = 'Tunggu sampai area berubah hijau sebelum klik.';
+          startButton.disabled = false; startButton.textContent = 'Coba lagi →';
+        } else if (gameState === 'ready') {
+          const elapsed = Math.round(performance.now() - startedAt);
+          gameState = 'idle'; resetBoard(); lastTime.textContent = `${elapsed} ms`;
+          title.textContent = elapsed < 220 ? 'Refleks luar biasa!' : elapsed < 330 ? 'Cepat juga!' : 'Hasilmu tercatat!';
+          hint.textContent = 'Coba sekali lagi dan pecahkan rekor terbaikmu.';
+          if (!best || elapsed < best) { best = elapsed; bestTime.textContent = `${best} ms`; localStorage.setItem('brightplay-best-reaction', String(best)); }
+          startButton.disabled = false; startButton.textContent = 'Main lagi →';
+        }
+      }
+      startButton.addEventListener('click', startReactionGame);
+      board.addEventListener('click', react);
+      board.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); react(); } });
+
+      // Reveal content as it enters the viewport.
+      const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+      }), { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+      calculateTotal();
+    })();
+  </script>
+</body>
+</html>
