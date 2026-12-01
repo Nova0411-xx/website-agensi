@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#0b0d19">
   <title>BrightPlay — Game Studio</title>
   <meta name="description" content="BrightPlay Game Studio membuat pengalaman bermain yang seru dan penuh imajinasi.">
+  <meta property="og:title" content="BrightPlay — Game Studio">
+  <meta property="og:description" content="Jelajahi ide game BrightPlay dan pilih paket yang sesuai dengan idemu.">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,21 +28,25 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 96px; }
     body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--body); line-height: 1.65; }
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
     button { cursor: pointer; }
 
     /* Navigasi dan logo BrightPlay */
-    .site-header { position: absolute; z-index: 5; inset: 0 0 auto; color: white; }
+    .site-header { position: fixed; z-index: 5; inset: 0 0 auto; color: white; background: rgba(11,13,25,.82); backdrop-filter: blur(16px); }
     .nav { width: min(1160px, calc(100% - 48px)); height: 88px; margin: auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.12); }
     .brand { display: inline-flex; align-items: center; gap: 12px; }
     .brand-mark { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: white; background: linear-gradient(140deg,#9b69ff,#596aff 60%,#4bc2ee); box-shadow: 0 8px 24px rgba(112,91,255,.32); }
     .brand-mark svg { width: 25px; height: 25px; }
     .brand-name { display: block; font: 700 17px/1 var(--display); letter-spacing: .09em; }
     .brand-caption { display: block; margin-top: 5px; color: #b8b8cb; font-size: 9px; font-weight: 700; letter-spacing: .22em; }
-    .nav-links { display: flex; gap: 34px; color: #d0d0dc; font-size: 14px; font-weight: 700; }
+    .nav-links { display: flex; gap: 28px; color: #d0d0dc; font-size: 14px; font-weight: 700; }
     .nav-links a:hover { color: #fff; }
+    .menu-button { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 13px; color: white; background: rgba(255,255,255,.08); }
+    .menu-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+    .menu-button:focus-visible,#themeButton:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible { outline: 3px solid #a991ff; outline-offset: 3px; }
     .nav-actions { display: flex; align-items: center; gap: 12px; }
     #themeButton { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; color: white; background: rgba(255,255,255,.08); }
     #themeButton:hover { background: rgba(255,255,255,.16); }
@@ -82,13 +89,20 @@
     .section-title .eyebrow { justify-content: center; color: #7158d6; }
     .section-title h2 { margin: 12px 0 9px; font: 700 clamp(30px,4vw,42px)/1.15 var(--display); letter-spacing: -.05em; }
     .section-title p { margin: 0; color: var(--muted); font-size: 14px; }
-    .showcase { display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 14px 38px rgba(25,24,58,.06); }
-    .showcase-art { min-height: 290px; display: grid; place-items: center; color: white; background: radial-gradient(circle at 50% 50%,rgba(151,110,255,.55),transparent 30%),linear-gradient(135deg,#171b3a,#34276c 55%,#146b86); }
-    .showcase-icon { width: 130px; height: 130px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.4); border-radius: 32px; background: rgba(255,255,255,.12); font: 700 62px var(--display); transform: rotate(-7deg); }
-    .showcase-copy { align-self: center; padding: 32px; }
-    .showcase-copy h3 { margin: 9px 0; font: 700 25px var(--display); }
-    .showcase-copy p { margin: 0; color: var(--muted); font-size: 13px; }
-    .small-tag { display: inline-block; margin-top: 17px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); font-size: 10px; }
+    .game-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: -14px 0 24px; }
+    .filter-button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--card); font-size: 12px; font-weight: 700; transition: .2s; }
+    .filter-button:hover,.filter-button.active { border-color: transparent; color: white; background: linear-gradient(105deg,#805cff,#4bb9ee); }
+    .game-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .game-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 0 14px 34px rgba(25,24,58,.06); transition: transform .2s,box-shadow .2s; }
+    .game-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(25,24,58,.12); }
+    .game-art { min-height: 155px; display: grid; place-items: center; color: white; background: var(--game-art); }
+    .game-art span { width: 74px; height: 74px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.45); border-radius: 23px; background: rgba(255,255,255,.16); font: 700 34px var(--display); transform: rotate(-6deg); }
+    .game-copy { padding: 18px; }
+    .game-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .game-genre,.game-status { color: var(--muted); font-size: 10px; font-weight: 700; }
+    .game-genre { color: #7658d8; }
+    .game-copy h3 { margin: 8px 0 5px; font: 700 17px var(--display); }
+    .game-copy p { min-height: 40px; margin: 0; color: var(--muted); font-size: 12px; }
     .packages-section { background: #eeedf8; }
     .packages { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; }
     .package-card { position: relative; padding: 22px 18px 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--card); transition: transform .2s,border-color .2s; }
@@ -123,6 +137,11 @@
     footer { padding: 23px; color: #aaaabc; background: var(--night); text-align: center; font-size: 11px; }
     footer p { margin: 0; }
     body.light-mode { --paper: #f7f7fc; --card: #fff; --ink: #191a2e; --muted: #73758b; --line: #e6e6ef; }
+    body.dark-mode { --paper: #101321; --card: #191d30; --ink: #f1f1fa; --muted: #adb0c6; --line: rgba(255,255,255,.11); }
+    body.dark-mode .packages-section { background: #141729; }
+    body.dark-mode .result { color: var(--ink); border-color: #4d426e; background: #211e35; }
+    body.dark-mode .result.error { color: #ffc5cb; border-color: #7d4652; background: #38212a; }
+    body.dark-mode .result-total { border-color: #4d426e; }
     body.light-mode .packages-section { background: #eeedf8; }
     body.light-mode .hero, body.light-mode .site-header { color: white; }
     body.light-mode .result { background: #f5f2ff; }
@@ -130,14 +149,16 @@
     /* Aturan ini merapikan susunan di tablet dan ponsel */
     @media (max-width: 850px) {
       .nav { width: calc(100% - 36px); }.nav-links { gap: 18px; }.nav-cta { display: none; }
-      .hero-inner { grid-template-columns: 1fr .85fr; }.hero-guide { padding: 22px; }
+      .hero-inner { grid-template-columns: 1fr .85fr; }.hero-guide { padding: 22px; }.game-grid { grid-template-columns: repeat(2,1fr); }
       .packages { grid-template-columns: repeat(2,1fr); max-width: 620px; margin: auto; }
     }
     @media (max-width: 620px) {
-      .nav { height: 74px; }.brand-name { font-size: 14px; }.brand-mark { width: 38px; height: 38px; }.nav-links { display: none; }
+      .nav { position: relative; height: 74px; }.brand-name { font-size: 14px; }.brand-mark { width: 38px; height: 38px; }.menu-button { display: grid; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 12px; border: 1px solid rgba(255,255,255,.13); border-radius: 14px; background: #15182a; box-shadow: 0 16px 35px rgba(0,0,0,.25); }
+      .nav-links.open { display: grid; gap: 0; }.nav-links a { padding: 12px; border-radius: 9px; }.nav-links a:hover { background: rgba(255,255,255,.08); }
       .hero { min-height: auto; padding: 120px 21px 34px; }.hero-inner { display: flex; flex-direction: column; align-items: stretch; gap: 0; }.hero h1 { font-size: clamp(46px,13vw,66px); }.hero-copy { font-size: 14px; }
       .hero-guide { width: 100%; margin-top: 28px; padding: 22px; }
-      .section { padding: 65px 19px; }.showcase { grid-template-columns: 1fr; }.showcase-art { min-height: 230px; }.showcase-copy { padding: 25px; }
+      .section { padding: 65px 19px; }.game-grid { grid-template-columns: 1fr; max-width: 420px; margin: auto; }.game-art { min-height: 135px; }
       .packages { gap: 11px; }.package-card { padding: 18px 14px 14px; }.package-card h2 { font-size: 19px; }.package-card p { font-size: 11px; }
       .calculator { padding: 18px 15px; }.calculator-form { flex-direction: column; }.calculate-button { padding: 12px; }
     }
@@ -152,9 +173,10 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 6.5 25.5 16 7 25.5V6.5Z" fill="currentColor"/><path d="m7 6.5 9 4.6-5.9 3.1-3.1-1.6V6.5Z" fill="#BFEAFF"/></svg></span>
         <span><span class="brand-name">BRIGHTPLAY</span><span class="brand-caption">GAME STUDIO</span></span>
       </a>
-      <div class="nav-links"><a href="#games">Game Kami</a><a href="#paket">Paket Custom</a></div>
+      <button class="menu-button" id="menuButton" aria-label="Buka menu" aria-controls="navLinks" aria-expanded="false" onclick="toggleMenu()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="nav-links" id="navLinks"><a href="#beranda" onclick="tutupMenu()">Home</a><a href="#games" onclick="tutupMenu()">Game Kami</a><a href="#paket" onclick="tutupMenu()">Paket Harga</a></div>
       <div class="nav-actions">
-        <button id="themeButton" onclick="gantiTema()" aria-label="Ganti tema" title="Ganti tema">
+        <button id="themeButton" onclick="gantiTema()" aria-label="Ganti ke tema gelap" title="Ganti tema">
           <svg id="moonIcon" viewBox="0 0 24 24"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
           <svg id="sunIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
@@ -176,7 +198,7 @@
         </div>
         <aside class="hero-guide" aria-label="Cara menggunakan kalkulator paket">
           <span class="guide-kicker">MULAI DARI SINI</span>
-          <h2 class="guide-title">Pilih game yang cocok untuk idemu</h2>
+          <h2 class="guide-title">Pilih paket yang cocok untuk idemu</h2>
           <div class="guide-step"><span class="step-number">01</span><div><strong>Pilih paket</strong><p>Tentukan paket game yang ingin kamu lihat.</p></div></div>
           <div class="guide-step"><span class="step-number">02</span><div><strong>Cek estimasi harga</strong><p>Klik tombol paket untuk mengisi kalkulator.</p></div></div>
           <div class="guide-step"><span class="step-number">03</span><div><strong>Lihat ringkasan</strong><p>Total pilihanmu akan muncul di bawah paket.</p></div></div>
@@ -188,11 +210,9 @@
     <!-- Showcase game -->
     <section class="section" id="games">
       <div class="section-inner">
-        <div class="section-title"><span class="eyebrow">Dari dunia BrightPlay</span><h2>Tempat ide jadi permainan</h2><p>Setiap game dimulai dari rasa penasaran. Ini salah satu dunia yang sedang kami bangun.</p></div>
-        <article class="showcase">
-          <div class="showcase-art"><div class="showcase-icon">B</div></div>
-          <div class="showcase-copy"><span class="eyebrow">Proyek pilihan</span><h3>Game Scratch Saya</h3><p>Sebuah petualangan kecil yang sedang disiapkan. Kami akan segera membagikan lebih banyak cerita dari dunia game ini.</p><span class="small-tag">Segera hadir</span></div>
-        </article>
+        <div class="section-title"><span class="eyebrow">Dari dunia BrightPlay</span><h2>Ide game kami</h2><p>Jelajahi beberapa konsep game yang sedang kami kembangkan.</p></div>
+        <div class="game-filters" role="group" aria-label="Filter kategori game"><button class="filter-button active" onclick="filterGame('Semua', this)">Semua</button><button class="filter-button" onclick="filterGame('Petualangan', this)">Petualangan</button><button class="filter-button" onclick="filterGame('Arcade', this)">Arcade</button></div>
+        <div class="game-grid" id="daftar-game" aria-live="polite"></div>
       </div>
     </section>
 
@@ -209,16 +229,45 @@
         <div class="calculator">
           <h3>Kalkulator Harga</h3>
           <p>Pilih kartu di atas atau ketik nama paket, lalu tekan Enter.</p>
-          <div class="calculator-form"><input id="paket" type="text" placeholder="Basic / Standard / Premium / VIP" aria-label="Nama paket" onkeydown="if (event.key === 'Enter') hitung()"><button class="calculate-button" onclick="hitung()">Hitung Harga</button></div>
+          <div class="calculator-form"><input id="paket" type="text" placeholder="Basic / Standard / Premium / VIP" aria-label="Nama paket" oninput="bersihkanHasilKosong()" onkeydown="if (event.key === 'Enter') hitung()"><button class="calculate-button" onclick="hitung()">Hitung Harga</button></div>
           <div id="hasil" class="result" role="status" aria-live="polite"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer><p>© 2026 BrightPlay Game Studio · Dibuat dengan imajinasi.</p></footer>
+  <footer><p>© <span id="tahun"></span> BrightPlay Game Studio · Dibuat dengan imajinasi.</p></footer>
 
   <script>
+    // Tema pilihan tetap tersimpan saat halaman dibuka lagi
+    const temaTersimpan = localStorage.getItem('brightplay-tema');
+    if (temaTersimpan === 'gelap') document.body.classList.add('dark-mode');
+    aturIkonTema();
+
+    // Daftar konsep game ditampilkan dengan looping
+    const namaGame = [
+      { nama: 'Elynra: The Lost Realm', jenis: 'Petualangan', deskripsi: 'Jelajahi dunia baru dan temukan rahasia di dalamnya.', ikon: 'E', warna: 'linear-gradient(135deg,#28265e,#9364df 55%,#e77eaa)' },
+      { nama: 'Petualangan Pixel', jenis: 'Petualangan', deskripsi: 'Mulai perjalanan kecil di dunia penuh warna.', ikon: 'P', warna: 'linear-gradient(135deg,#174c65,#258f9d 55%,#9cd875)' },
+      { nama: 'Tangkap Bintang', jenis: 'Arcade', deskripsi: 'Kumpulkan bintang dan raih skor tertinggi.', ikon: '✦', warna: 'linear-gradient(135deg,#39205f,#7e4ed0 55%,#f3a34d)' }
+    ];
+
+    function tampilkanGame(jenis = 'Semua') {
+      const daftar = document.getElementById('daftar-game');
+      daftar.innerHTML = '';
+      for (let i = 0; i < namaGame.length; i++) {
+        if (jenis === 'Semua' || namaGame[i].jenis === jenis) {
+          daftar.innerHTML += '<article class="game-card"><div class="game-art" style="--game-art:' + namaGame[i].warna + '"><span>' + namaGame[i].ikon + '</span></div><div class="game-copy"><div class="game-meta"><span class="game-genre">' + namaGame[i].jenis + '</span><span class="game-status">Konsep game</span></div><h3>' + namaGame[i].nama + '</h3><p>' + namaGame[i].deskripsi + '</p></div></article>';
+        }
+      }
+    }
+    tampilkanGame();
+
+    function filterGame(jenis, tombol) {
+      document.querySelectorAll('.filter-button').forEach(function(item) { item.classList.remove('active'); });
+      tombol.classList.add('active');
+      tampilkanGame(jenis);
+    }
+
     // Daftar harga yang dipakai kalkulator
     const hargaPaket = { Basic: 100000, Standard: 250000, Premium: 500000, VIP: 1000000 };
 
@@ -227,6 +276,7 @@
       const input = document.getElementById('paket');
       const hasil = document.getElementById('hasil');
       const nama = input.value.trim();
+      if (!nama) { hasil.innerHTML = ''; hasil.classList.remove('show', 'error'); return; }
       const namaResmi = Object.keys(hargaPaket).find(function(paket) {
         return paket.toLowerCase() === nama.toLowerCase();
       });
@@ -239,6 +289,16 @@
         hasil.innerHTML = '<div class="result-top"><div><span class="result-label">RINGKASAN PESANAN</span><h3>Paket ' + namaResmi + '</h3></div><span aria-hidden="true">✓</span></div><div class="result-total"><span>Total estimasi</span><strong>' + harga + '</strong></div><p class="result-note">Informasi pembayaran diberikan setelah pesanan dikonfirmasi.</p>';
       }
       hasil.classList.add('show');
+    }
+
+    function bersihkanHasilKosong() {
+      const input = document.getElementById('paket');
+      if (!input.value.trim()) {
+        const hasil = document.getElementById('hasil');
+        hasil.innerHTML = '';
+        hasil.classList.remove('show', 'error');
+        document.querySelectorAll('.package-card').forEach(function(kartu) { kartu.classList.remove('selected'); });
+      }
     }
 
     // Mengisi kalkulator saat tombol paket dipilih
@@ -255,11 +315,30 @@
 
     // Mengganti tampilan halaman antara gelap dan terang
     function gantiTema() {
-      document.body.classList.toggle('light-mode');
-      const terang = document.body.classList.contains('light-mode');
-      document.getElementById('moonIcon').style.display = terang ? 'none' : 'block';
-      document.getElementById('sunIcon').style.display = terang ? 'block' : 'none';
+      const gelap = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('brightplay-tema', gelap ? 'gelap' : 'terang');
+      aturIkonTema();
     }
+
+    function aturIkonTema() {
+      const gelap = document.body.classList.contains('dark-mode');
+      document.getElementById('moonIcon').style.display = gelap ? 'none' : 'block';
+      document.getElementById('sunIcon').style.display = gelap ? 'block' : 'none';
+      document.getElementById('themeButton').setAttribute('aria-label', gelap ? 'Ganti ke tema terang' : 'Ganti ke tema gelap');
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById('navLinks');
+      const tombol = document.getElementById('menuButton');
+      const terbuka = menu.classList.toggle('open');
+      tombol.setAttribute('aria-expanded', terbuka);
+      tombol.setAttribute('aria-label', terbuka ? 'Tutup menu' : 'Buka menu');
+    }
+    function tutupMenu() {
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('menuButton').setAttribute('aria-expanded', 'false');
+    }
+    document.getElementById('tahun').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
